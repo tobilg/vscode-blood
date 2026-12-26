@@ -1,8 +1,8 @@
 {
-  "name": "blood-lang",
-  "displayName": "Blood Language",
+  "name": "vscode-blood",
+  "displayName": "Blood for VS Code",
   "description": "Blood language support: highlighting, errors as you type, hover, go to definition, outline and a file icon",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "tobilg",
   "private": true,
   "license": "MIT",

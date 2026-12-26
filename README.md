@@ -13,17 +13,15 @@ Errors, hover and the other code features come from `blood lsp`, the language se
 
 ## Install
 
-Search for **Blood Language** in the Extensions view, or run:
+Search for **Blood for VS Code** in the Extensions view, or run:
 
 ```sh
-code --install-extension tobilg.blood-lang
+code --install-extension tobilg.vscode-blood
 ```
 
 You can also download the `.vsix` file from the [latest release](https://github.com/tobilg/vscode-blood/releases/latest) and choose **Install from VSIX...** in the `...` menu of the Extensions view. VS Code can't install a `.vsix` from a URL.
 
-Version 0.1.0 was only on GitHub and has a different ID. If you installed it, remove it with `code --uninstall-extension local.blood-lang`.
-
-If you have the extension from Blood's own repository (`anomalyco.blood`), uninstall it. Both define the same language.
+Use one Blood extension at a time, because they all define the same language. Uninstall any other, including versions 0.1.0 and 0.1.1 of this one: those were only on GitHub and have other IDs.
 
 For the language server you also need [Blood itself](https://github.com/anomalyco/blood#get-started). The extension looks for `blood` on `PATH`, then in the installer's folder. For any other place, set `blood.path`.
 
@@ -52,7 +50,7 @@ npm run package   # writes the .vsix
 
 Open the folder in VS Code and press F5 to try the extension in a second window. `npm test` runs the grammar and project tests, `npm run check` the type checker.
 
-GitHub Actions packages every push to `main` as `blood-lang-latest.vsix`, at the bottom of the run's page under [Actions](https://github.com/tobilg/vscode-blood/actions/workflows/build.yml).
+GitHub Actions packages every push to `main` as `vscode-blood-latest.vsix`, at the bottom of the run's page under [Actions](https://github.com/tobilg/vscode-blood/actions/workflows/build.yml).
 
 ### Release a version
 
@@ -62,7 +60,7 @@ Raise `version` in `package.json` and push that to `main`. Then push a tag with 
 git tag v1.2.3 && git push origin v1.2.3
 ```
 
-The [workflow](.github/workflows/build.yml) then creates a [release](https://github.com/tobilg/vscode-blood/releases) with `blood-lang-1.2.3.vsix` and publishes the same file to the [Marketplace](https://marketplace.visualstudio.com/items?itemName=tobilg.blood-lang). Don't create the release on GitHub's website, because the workflow fails if it already exists.
+The [workflow](.github/workflows/build.yml) then creates a [release](https://github.com/tobilg/vscode-blood/releases) with `vscode-blood-1.2.3.vsix` and publishes the same file to the [Marketplace](https://marketplace.visualstudio.com/items?itemName=tobilg.vscode-blood). Don't create the release on GitHub's website, because the workflow fails if it already exists.
 
 Publishing uses [Trusted Publishing](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#publish-with-github-actions-and-trusted-publishing), so there is no token to store or renew. The Marketplace has to know the workflow once: at [marketplace.visualstudio.com/manage](https://marketplace.visualstudio.com/manage), open the publisher `tobilg`, choose **Trusted Publishing**, expand **Create** and enter:
 
