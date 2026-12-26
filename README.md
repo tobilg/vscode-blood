@@ -13,12 +13,17 @@ Errors, hover and the other code features come from `blood lsp`, the language se
 
 ## Install
 
+Download the `.vsix` file from the [latest release](https://github.com/tobilg/vscode-blood/releases/latest). In VS Code, open the Extensions view, choose **Install from VSIX...** in its `...` menu and pick the file.
+
+Or in a terminal, on macOS or Linux, with `version` set to the release you want:
+
 ```sh
-git clone https://github.com/tobilg/vscode-blood && cd vscode-blood
-npm install
-npm run package
-code --install-extension blood-lang-0.1.0.vsix
+version=0.1.0
+curl -fsSLO "https://github.com/tobilg/vscode-blood/releases/download/v$version/blood-lang-$version.vsix"
+code --install-extension "blood-lang-$version.vsix"
 ```
+
+VS Code can't install a `.vsix` from a URL, so the download is a separate step. The extension isn't in the VS Code Marketplace yet, so it doesn't update itself: repeat these steps for a new version.
 
 If you have the extension from Blood's own repository (`anomalyco.blood`), uninstall it. Both define the same language.
 
@@ -41,11 +46,35 @@ In a folder you haven't trusted, the language server doesn't start.
 
 ## Work on the extension
 
-Open this folder in VS Code and press F5 to try it in a second window. `npm test` runs the grammar and project tests, `npm run check` the type checker.
+```sh
+git clone https://github.com/tobilg/vscode-blood && cd vscode-blood
+npm install
+npm run package   # writes the .vsix
+```
 
-GitHub Actions packages every push to `main` as `blood-lang-latest.vsix`, at the bottom of the run's page under [Actions](https://github.com/tobilg/vscode-blood/actions/workflows/build.yml). A tag like `v1.2.3` creates a [release](https://github.com/tobilg/vscode-blood/releases) with `blood-lang-1.2.3.vsix`, which has that version.
+Open the folder in VS Code and press F5 to try the extension in a second window. `npm test` runs the grammar and project tests, `npm run check` the type checker.
 
-Before you publish to the Marketplace, replace `publisher` in `package.json` with your own publisher ID and remove `"private": true`.
+GitHub Actions packages every push to `main` as `blood-lang-latest.vsix`, at the bottom of the run's page under [Actions](https://github.com/tobilg/vscode-blood/actions/workflows/build.yml).
+
+### Release a version
+
+Raise `version` in `package.json` and push that to `main`. Then push a tag with the same version:
+
+```sh
+git tag v1.2.3 && git push origin v1.2.3
+```
+
+This creates a [release](https://github.com/tobilg/vscode-blood/releases) with `blood-lang-1.2.3.vsix`. Don't create the release on GitHub's website, because the workflow fails if it already exists.
+
+### Publish to the Marketplace
+
+This isn't set up yet. It needs:
+
+1. A publisher, created at [marketplace.visualstudio.com/manage](https://marketplace.visualstudio.com/manage).
+2. Its ID as `publisher` in `package.json`, in place of `local`, and `"private": true` removed. This changes the extension's ID, so anyone who installed it from a release has to uninstall that one.
+3. An access token for the publisher, saved as a secret in this repository, and a step in the workflow that runs `vsce publish`.
+
+Cursor, Windsurf and VSCodium generally use [Open VSX](https://open-vsx.org) instead, which is a separate registry to publish to.
 
 ## License
 
