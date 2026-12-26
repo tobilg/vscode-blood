@@ -13,17 +13,15 @@ Errors, hover and the other code features come from `blood lsp`, the language se
 
 ## Install
 
-Download the `.vsix` file from the [latest release](https://github.com/tobilg/vscode-blood/releases/latest). In VS Code, open the Extensions view, choose **Install from VSIX...** in its `...` menu and pick the file.
-
-Or in a terminal, on macOS or Linux, with `version` set to the release you want:
+Search for **Blood Language** in the Extensions view, or run:
 
 ```sh
-version=0.1.0
-curl -fsSLO "https://github.com/tobilg/vscode-blood/releases/download/v$version/blood-lang-$version.vsix"
-code --install-extension "blood-lang-$version.vsix"
+code --install-extension tobilg.blood-lang
 ```
 
-VS Code can't install a `.vsix` from a URL, so the download is a separate step. The extension isn't in the VS Code Marketplace yet, so it doesn't update itself: repeat these steps for a new version.
+You can also download the `.vsix` file from the [latest release](https://github.com/tobilg/vscode-blood/releases/latest) and choose **Install from VSIX...** in the `...` menu of the Extensions view. VS Code can't install a `.vsix` from a URL.
+
+Version 0.1.0 was only on GitHub and has a different ID. If you installed it, remove it with `code --uninstall-extension local.blood-lang`.
 
 If you have the extension from Blood's own repository (`anomalyco.blood`), uninstall it. Both define the same language.
 
@@ -64,17 +62,21 @@ Raise `version` in `package.json` and push that to `main`. Then push a tag with 
 git tag v1.2.3 && git push origin v1.2.3
 ```
 
-This creates a [release](https://github.com/tobilg/vscode-blood/releases) with `blood-lang-1.2.3.vsix`. Don't create the release on GitHub's website, because the workflow fails if it already exists.
+The [workflow](.github/workflows/build.yml) then creates a [release](https://github.com/tobilg/vscode-blood/releases) with `blood-lang-1.2.3.vsix` and publishes the same file to the [Marketplace](https://marketplace.visualstudio.com/items?itemName=tobilg.blood-lang). Don't create the release on GitHub's website, because the workflow fails if it already exists.
 
-### Publish to the Marketplace
+Publishing uses [Trusted Publishing](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#publish-with-github-actions-and-trusted-publishing), so there is no token to store or renew. The Marketplace has to know the workflow once: at [marketplace.visualstudio.com/manage](https://marketplace.visualstudio.com/manage), open the publisher `tobilg`, choose **Trusted Publishing**, expand **Create** and enter:
 
-This isn't set up yet. It needs:
+| Field | Value |
+| --- | --- |
+| Policy name | `Release workflow` |
+| Repository owner | `tobilg` |
+| Repository | `vscode-blood` |
+| Workflow | `build.yml` |
+| Environment | leave empty |
 
-1. A publisher, created at [marketplace.visualstudio.com/manage](https://marketplace.visualstudio.com/manage).
-2. Its ID as `publisher` in `package.json`, in place of `local`, and `"private": true` removed. This changes the extension's ID, so anyone who installed it from a release has to uninstall that one.
-3. An access token for the publisher, saved as a secret in this repository, and a step in the workflow that runs `vsce publish`.
+If publishing fails, fix the cause and choose **Re-run failed jobs** on the run's page. The tag can stay.
 
-Cursor, Windsurf and VSCodium generally use [Open VSX](https://open-vsx.org) instead, which is a separate registry to publish to.
+Cursor, Windsurf and VSCodium generally use [Open VSX](https://open-vsx.org) instead, a separate registry this extension isn't in.
 
 ## License
 

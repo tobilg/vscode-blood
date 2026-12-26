@@ -1,7 +1,7 @@
 name: Build
 
 # main       -> artifact blood-lang-latest.vsix
-# tag v1.2.3 -> artifact and GitHub Release with blood-lang-1.2.3.vsix, with that version inside
+# tag v1.2.3 -> artifact, GitHub Release and Marketplace version from blood-lang-1.2.3.vsix
 on:
   push:
     branches: [main]
@@ -55,3 +55,28 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+
+  # Trusted Publishing: the Marketplace accepts this repository and this workflow's
+  # file name, so there is no token to store. Renaming the file breaks it.
+  marketplace:
+    if: github.ref_type == 'tag'
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts # only vsce is needed
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: "*.vsix"
+          merge-multiple: true
+          skip-decompress: true
+      - run: npx vsce publish --oidc --skip-duplicate --packagePath *.vsix
