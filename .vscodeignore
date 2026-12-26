@@ -1,0 +1,10 @@
+**
+!dist/extension.js
+!icons/blood.svg
+!icons/extension.png
+!syntaxes/blood.tmLanguage.json
+!language-configuration.json
+!package.json
+!README.md
+!LICENSE
+!LICENSE-blood

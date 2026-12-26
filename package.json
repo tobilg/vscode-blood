@@ -1,0 +1,121 @@
+{
+  "name": "blood-lang",
+  "displayName": "Blood Language",
+  "description": "Blood language support: highlighting, errors as you type, hover, go to definition, outline and a file icon",
+  "version": "0.1.0",
+  "publisher": "local",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tobilg/vscode-blood.git"
+  },
+  "icon": "icons/extension.png",
+  "engines": {
+    "vscode": "^1.91.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "blood",
+    "language server",
+    "lsp"
+  ],
+  "main": "./dist/extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "The language server starts once you trust the folder. Highlighting always works.",
+      "restrictedConfigurations": [
+        "blood.path"
+      ]
+    },
+    "virtualWorkspaces": {
+      "supported": "limited",
+      "description": "Highlighting works, the language server needs files on disk."
+    }
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "blood",
+        "aliases": [
+          "Blood"
+        ],
+        "extensions": [
+          ".blood"
+        ],
+        "firstLine": "^#!.*\\bblood\\b",
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/blood.svg",
+          "dark": "./icons/blood.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "blood",
+        "scopeName": "source.blood",
+        "path": "./syntaxes/blood.tmLanguage.json",
+        "embeddedLanguages": {
+          "meta.embedded.line.blood": "blood"
+        }
+      }
+    ],
+    "breakpoints": [
+      {
+        "language": "blood"
+      }
+    ],
+    "commands": [
+      {
+        "command": "blood.restartServer",
+        "title": "Restart Language Server",
+        "category": "Blood"
+      },
+      {
+        "command": "blood.showOutput",
+        "title": "Show Output",
+        "category": "Blood"
+      }
+    ],
+    "configuration": {
+      "title": "Blood",
+      "properties": {
+        "blood.path": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "Full path of the `blood` command. When empty, the extension looks on `PATH`, then where the Blood installer puts it (`~/.blood/bin`, or `%LOCALAPPDATA%\\Programs\\Blood\\bin` on Windows)."
+        },
+        "blood.languageServer.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run the language server (blood lsp) for errors, hover, definitions and symbols."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "check": "tsc -p .",
+    "build": "esbuild src/extension.ts --bundle --platform=node --format=cjs --target=node20 --external:vscode --minify --outfile=dist/extension.js",
+    "test": "node --test \"test/*.test.ts\"",
+    "vscode:prepublish": "npm run check && npm run build",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/vscode": "^1.91.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2",
+    "vscode-languageclient": "^12.0.0",
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.4.1"
+  }
+}
