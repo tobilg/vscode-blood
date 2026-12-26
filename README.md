@@ -43,6 +43,8 @@ In a folder you haven't trusted, the language server doesn't start.
 
 Open this folder in VS Code and press F5 to try it in a second window. `npm test` runs the grammar and project tests, `npm run check` the type checker.
 
+GitHub Actions packages every push to `main` as `blood-lang-latest.vsix`, and every tag like `v1.2.3` as `blood-lang-1.2.3.vsix` with that version. Download them from the run's page under [Actions](https://github.com/tobilg/vscode-blood/actions/workflows/build.yml), at the bottom under Artifacts.
+
 Before you publish to the Marketplace, replace `publisher` in `package.json` with your own publisher ID and remove `"private": true`.
 
 ## License

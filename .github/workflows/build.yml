@@ -1,0 +1,39 @@
+name: Build
+
+# main       -> blood-lang-latest.vsix
+# tag v1.2.3 -> blood-lang-1.2.3.vsix, with that version inside
+on:
+  push:
+    branches: [main]
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Package
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            version="${GITHUB_REF_NAME#v}"
+            npx vsce package "$version" --no-update-package-json --no-git-tag-version --no-dependencies --out "blood-lang-$version.vsix"
+          else
+            npx vsce package --no-dependencies --out blood-lang-latest.vsix
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: "*.vsix"
+          archive: false # one file, so the download is the .vsix itself
+          if-no-files-found: error
